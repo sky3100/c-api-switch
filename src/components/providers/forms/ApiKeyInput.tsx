@@ -18,7 +18,7 @@ const ApiKeyInput: React.FC<ApiKeyInputProps> = ({
   placeholder,
   disabled = false,
   required = false,
-  label = "API Key",
+  label = "API 密钥",
   id = "apiKey",
 }) => {
   const { t } = useTranslation();

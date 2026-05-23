@@ -55,19 +55,19 @@ export function ProviderPresetSelector({
     switch (category) {
       case "official":
         return t("providerForm.officialHint", {
-          defaultValue: "💡 官方供应商使用浏览器登录，无需配置 API Key",
+          defaultValue: "💡 官方供应商使用浏览器登录，无需配置 API 密钥",
         });
       case "cn_official":
         return t("providerForm.cnOfficialApiKeyHint", {
-          defaultValue: "💡 国产官方供应商只需填写 API Key，请求地址已预设",
+          defaultValue: "💡 国产官方供应商只需填写 API 密钥，请求地址已预设",
         });
       case "aggregator":
         return t("providerForm.aggregatorApiKeyHint", {
-          defaultValue: "💡 聚合服务供应商只需填写 API Key 即可使用",
+          defaultValue: "💡 聚合服务供应商只需填写 API 密钥即可使用",
         });
       case "third_party":
         return t("providerForm.thirdPartyApiKeyHint", {
-          defaultValue: "💡 第三方供应商需要填写 API Key 和请求地址",
+          defaultValue: "💡 第三方供应商需要填写 API 密钥和请求地址",
         });
       case "custom":
         return t("providerForm.customApiKeyHint", {

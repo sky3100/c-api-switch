@@ -656,7 +656,7 @@ export function DeepLinkImportDialog() {
                           <div className="grid grid-cols-3 items-center gap-4">
                             <div className="font-medium text-sm text-muted-foreground">
                               {t("deeplink.usageApiKey", {
-                                defaultValue: "用量 API Key",
+                                defaultValue: "用量 API 密钥",
                               })}
                             </div>
                             <div className="col-span-2 text-sm font-mono text-muted-foreground">

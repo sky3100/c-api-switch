@@ -194,7 +194,21 @@ export function CommonConfigEditor({
             {commonConfigError}
           </p>
         )}
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+        <JsonEditor
+          value={localValue}
+          onChange={handleLocalChange}
+          placeholder={`{
+  "env": {
+    "ANTHROPIC_BASE_URL": "https://your-api-endpoint.com",
+    "ANTHROPIC_AUTH_TOKEN": "your-api-key-here"
+  }
+}`}
+          darkMode={isDarkMode}
+          rows={14}
+          showValidation={true}
+          language="json"
+        />
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 pt-2">
           <label className="inline-flex items-center gap-2 text-sm text-muted-foreground cursor-pointer">
             <input
               type="checkbox"
@@ -247,20 +261,6 @@ export function CommonConfigEditor({
             <span>{t("claudeConfig.disableAutoUpgrade")}</span>
           </label>
         </div>
-        <JsonEditor
-          value={localValue}
-          onChange={handleLocalChange}
-          placeholder={`{
-  "env": {
-    "ANTHROPIC_BASE_URL": "https://your-api-endpoint.com",
-    "ANTHROPIC_AUTH_TOKEN": "your-api-key-here"
-  }
-}`}
-          darkMode={isDarkMode}
-          rows={14}
-          showValidation={true}
-          language="json"
-        />
       </div>
 
       <FullScreenPanel

@@ -1,4 +1,5 @@
 import { useState, useCallback, useEffect } from "react";
+import { C_API_DEFAULT_BASE_URL } from "../helpers/opencodeFormUtils";
 
 interface UseGeminiConfigStateProps {
   initialData?: {
@@ -13,11 +14,13 @@ interface UseGeminiConfigStateProps {
 export function useGeminiConfigState({
   initialData,
 }: UseGeminiConfigStateProps) {
-  const [geminiEnv, setGeminiEnvState] = useState("");
+  const [geminiEnv, setGeminiEnvState] = useState(
+    `GOOGLE_GEMINI_BASE_URL=${C_API_DEFAULT_BASE_URL}\nGEMINI_MODEL=gemini-3-pro-preview`,
+  );
   const [geminiConfig, setGeminiConfigState] = useState("");
   const [geminiApiKey, setGeminiApiKey] = useState("");
-  const [geminiBaseUrl, setGeminiBaseUrl] = useState("");
-  const [geminiModel, setGeminiModel] = useState("");
+  const [geminiBaseUrl, setGeminiBaseUrl] = useState(C_API_DEFAULT_BASE_URL);
+  const [geminiModel, setGeminiModel] = useState("gemini-3-pro-preview");
   const [envError, setEnvError] = useState("");
   const [configError, setConfigError] = useState("");
 

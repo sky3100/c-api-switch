@@ -3,6 +3,7 @@ import {
   extractCodexBaseUrl,
   setCodexBaseUrl as setCodexBaseUrlInConfig,
 } from "@/utils/providerConfigUtils";
+import { C_API_DEFAULT_BASE_URL } from "../helpers/opencodeFormUtils";
 import type { ProviderCategory } from "@/types";
 import type { AppId } from "@/lib/api";
 
@@ -27,9 +28,9 @@ export function useBaseUrlState({
   onSettingsConfigChange,
   onCodexConfigChange,
 }: UseBaseUrlStateProps) {
-  const [baseUrl, setBaseUrl] = useState("");
+  const [baseUrl, setBaseUrl] = useState(C_API_DEFAULT_BASE_URL);
   const [codexBaseUrl, setCodexBaseUrl] = useState("");
-  const [geminiBaseUrl, setGeminiBaseUrl] = useState("");
+  const [geminiBaseUrl, setGeminiBaseUrl] = useState(C_API_DEFAULT_BASE_URL);
   const isUpdatingRef = useRef(false);
 
   // 从配置同步到 state（Claude / Claude Desktop）

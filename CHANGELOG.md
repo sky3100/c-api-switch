@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to CC Switch will be documented in this file.
+All notable changes to C-API Switch will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
@@ -49,7 +49,7 @@ Development since v3.14.1 focuses on a dedicated Claude Desktop surface with thi
 - **Usage Accounting Semantics**: Usage summaries now report cache-normalized real total tokens and cache hit rate; historical token and cost totals may shift after deduplication and pricing recalculation, but should be more accurate.
 - **Provider Preset Rendering Order**: Provider preset lists now render in author-defined array order with partners prioritized at the top, replacing the previous implicit sort.
 - **Model Mapping Hint Copy Simplified**: `modelMappingOffHint` was rewritten as action-oriented copy across zh / en / ja.
-- **CC Switch Brand Surface Unified to ccswitch.io**: All in-app and README references now point at ccswitch.io as the sole official website; the release notes template also surfaces ccswitch.io.
+- **CC Switch Brand Surface Unified to c-api.cc**: All in-app and README references now point at c-api.cc as the sole official website; the release notes template also surfaces c-api.cc.
 - **Theme Switch Simplified**: Removed the circular reveal animation; theme changes are now an instant cross-fade.
 - **Claude Code App Switcher Differentiation**: The app switcher now visually distinguishes "Claude Code" from "Claude Desktop" and uses the "Claude Code" label in the app visibility settings.
 - **CI: Claude Review on Opus 4.7**: Upgraded the Claude review GitHub Action to Opus 4.7, tuned the prompt to reduce nitpick noise, added an `@claude` review-only Code Action, pinned PR head SHA for checkout, and dropped a `--max-turns 5` limit.
@@ -120,8 +120,8 @@ Development since v3.14.1 focuses on a dedicated Claude Desktop surface with thi
 ### Docs
 
 - **README Sponsor Refresh (zh / en / ja)**: Added BytePlus, ClaudeCN, RunAPI, and PatewayAI sponsor entries; cross-linked BytePlus and Volcengine entries; refreshed the Crazyrouter $2 credit claim flow, the Compshare blurb, the Right Code blurb, and other sponsor logos and listings; flattened the LionCC logo onto a white background; switched the Chinese README's sponsor logo to the Volcengine artwork; added Hermes Agent to the README subtitles.
-- **Release Notes Template**: Surfaces `ccswitch.io` in the release notes template.
-- **Brand Surface**: Documented `ccswitch.io` as the sole official website across READMEs and in-app references.
+- **Release Notes Template**: Surfaces `c-api.cc` in the release notes template.
+- **Brand Surface**: Documented `c-api.cc` as the sole official website across READMEs and in-app references.
 
 ## [3.14.1] - 2026-04-23
 

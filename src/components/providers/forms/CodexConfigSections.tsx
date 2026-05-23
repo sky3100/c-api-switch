@@ -4,6 +4,7 @@
 //   - 取消下面 `@/utils/providerConfigUtils` import 的注释
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { RotateCcw } from "lucide-react";
 import JsonEditor from "@/components/JsonEditor";
 /*
 import {
@@ -18,6 +19,7 @@ interface CodexAuthSectionProps {
   onChange: (value: string) => void;
   onBlur?: () => void;
   error?: string;
+  simplified?: boolean;
 }
 
 /**
@@ -28,6 +30,7 @@ export const CodexAuthSection: React.FC<CodexAuthSectionProps> = ({
   onChange,
   onBlur,
   error,
+  simplified = false,
 }) => {
   const { t } = useTranslation();
   const [isDarkMode, setIsDarkMode] = useState(false);
@@ -54,6 +57,26 @@ export const CodexAuthSection: React.FC<CodexAuthSectionProps> = ({
     }
   };
 
+  if (simplified) {
+    let apiKey = "";
+    try {
+      const auth = JSON.parse(value || "{}");
+      apiKey =
+        auth && typeof auth.OPENAI_API_KEY === "string"
+          ? auth.OPENAI_API_KEY
+          : "";
+    } catch {
+      apiKey = "";
+    }
+
+    return (
+      <div className="rounded-md border border-border bg-background px-3 py-2 font-mono text-sm text-foreground">
+        <span className="text-muted-foreground">"OPENAI_API_KEY": </span>
+        <span>"{apiKey}"</span>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-2">
       <label
@@ -71,17 +94,13 @@ export const CodexAuthSection: React.FC<CodexAuthSectionProps> = ({
         rows={6}
         showValidation={true}
         language="json"
+        showFormatButton={false}
       />
 
       {error && (
         <p className="text-xs text-red-500 dark:text-red-400">{error}</p>
       )}
 
-      {!error && (
-        <p className="text-xs text-muted-foreground">
-          {t("codexConfig.authJsonHint")}
-        </p>
-      )}
     </div>
   );
 };
@@ -89,11 +108,10 @@ export const CodexAuthSection: React.FC<CodexAuthSectionProps> = ({
 interface CodexConfigSectionProps {
   value: string;
   onChange: (value: string) => void;
-  useCommonConfig: boolean;
-  onCommonConfigToggle: (checked: boolean) => void;
-  onEditCommonConfig: () => void;
   commonConfigError?: string;
   configError?: string;
+  simplified?: boolean;
+  onResetConfig?: () => void;
 }
 
 /**
@@ -102,11 +120,10 @@ interface CodexConfigSectionProps {
 export const CodexConfigSection: React.FC<CodexConfigSectionProps> = ({
   value,
   onChange,
-  useCommonConfig,
-  onCommonConfigToggle,
-  onEditCommonConfig,
   commonConfigError,
   configError,
+  simplified = false,
+  onResetConfig,
 }) => {
   const { t } = useTranslation();
   const [isDarkMode, setIsDarkMode] = useState(false);
@@ -217,34 +234,38 @@ export const CodexConfigSection: React.FC<CodexConfigSectionProps> = ({
 
   return (
     <div className="space-y-2">
-      <div className="flex items-center justify-between">
-        <label
-          htmlFor="codexConfig"
-          className="block text-sm font-medium text-foreground"
-        >
-          {t("codexConfig.configToml")}
-        </label>
-
-        <label className="inline-flex items-center gap-2 text-sm text-muted-foreground cursor-pointer">
-          <input
-            type="checkbox"
-            checked={useCommonConfig}
-            onChange={(e) => onCommonConfigToggle(e.target.checked)}
-            className="w-4 h-4 text-blue-500 bg-white dark:bg-gray-800 border-border-default  rounded focus:ring-blue-500 dark:focus:ring-blue-400 focus:ring-2"
-          />
-          {t("codexConfig.writeCommonConfig")}
-        </label>
-      </div>
-
-      <div className="flex items-center justify-end">
-        <button
-          type="button"
-          onClick={onEditCommonConfig}
-          className="text-xs text-blue-500 dark:text-blue-400 hover:underline"
-        >
-          {t("codexConfig.editCommonConfig")}
-        </button>
-      </div>
+      {simplified && (
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <label
+              htmlFor="codexConfig"
+              className="block text-sm font-medium text-foreground"
+            >
+              {t("codexConfig.defaultConfig", { defaultValue: "默认配置" })}
+            </label>
+          </div>
+          {onResetConfig && (
+            <button
+              type="button"
+              onClick={onResetConfig}
+              className="inline-flex h-8 items-center justify-center gap-1.5 rounded-md border border-border px-2.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              title={t("codexConfig.resetDefaultConfig", {
+                defaultValue: "恢复默认配置",
+              })}
+              aria-label={t("codexConfig.resetDefaultConfig", {
+                defaultValue: "恢复默认配置",
+              })}
+            >
+              <RotateCcw className="h-4 w-4" />
+              <span>
+                {t("codexConfig.resetDefaultConfig", {
+                  defaultValue: "恢复默认配置",
+                })}
+              </span>
+            </button>
+          )}
+        </div>
+      )}
 
       {commonConfigError && (
         <p className="text-xs text-red-500 dark:text-red-400 text-right">
@@ -288,17 +309,13 @@ export const CodexConfigSection: React.FC<CodexConfigSectionProps> = ({
         rows={8}
         showValidation={false}
         language="javascript"
+        showFormatButton={false}
       />
 
       {configError && (
         <p className="text-xs text-red-500 dark:text-red-400">{configError}</p>
       )}
 
-      {!configError && (
-        <p className="text-xs text-muted-foreground">
-          {t("codexConfig.configTomlHint")}
-        </p>
-      )}
     </div>
   );
 };

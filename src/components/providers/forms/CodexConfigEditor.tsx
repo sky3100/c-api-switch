@@ -1,6 +1,5 @@
-import React, { useState } from "react";
+import React from "react";
 import { CodexAuthSection, CodexConfigSection } from "./CodexConfigSections";
-import { CodexCommonConfigModal } from "./CodexCommonConfigModal";
 
 interface CodexConfigEditorProps {
   authValue: string;
@@ -32,6 +31,10 @@ interface CodexConfigEditorProps {
   onExtract?: () => void;
 
   isExtracting?: boolean;
+
+  simplified?: boolean;
+
+  onResetConfig?: () => void;
 }
 
 const CodexConfigEditor: React.FC<CodexConfigEditorProps> = ({
@@ -50,13 +53,16 @@ const CodexConfigEditor: React.FC<CodexConfigEditorProps> = ({
   configError,
   onExtract,
   isExtracting,
+  simplified = false,
+  onResetConfig,
 }) => {
-  const [isCommonConfigModalOpen, setIsCommonConfigModalOpen] = useState(false);
-
-  const handleCloseCommonConfigModal = () => {
-    onCommonConfigErrorClear();
-    setIsCommonConfigModalOpen(false);
-  };
+  void useCommonConfig;
+  void onCommonConfigToggle;
+  void commonConfigSnippet;
+  void onCommonConfigSnippetChange;
+  void onCommonConfigErrorClear;
+  void onExtract;
+  void isExtracting;
 
   return (
     <div className="space-y-6">
@@ -66,28 +72,17 @@ const CodexConfigEditor: React.FC<CodexConfigEditorProps> = ({
         onChange={onAuthChange}
         onBlur={onAuthBlur}
         error={authError}
+        simplified={simplified}
       />
 
       {/* Config TOML Section */}
       <CodexConfigSection
         value={configValue}
         onChange={onConfigChange}
-        useCommonConfig={useCommonConfig}
-        onCommonConfigToggle={onCommonConfigToggle}
-        onEditCommonConfig={() => setIsCommonConfigModalOpen(true)}
         commonConfigError={commonConfigError}
         configError={configError}
-      />
-
-      {/* Common Config Modal */}
-      <CodexCommonConfigModal
-        isOpen={isCommonConfigModalOpen}
-        onClose={handleCloseCommonConfigModal}
-        value={commonConfigSnippet}
-        onSave={onCommonConfigSnippetChange}
-        error={commonConfigError}
-        onExtract={onExtract}
-        isExtracting={isExtracting}
+        simplified={simplified}
+        onResetConfig={onResetConfig}
       />
     </div>
   );

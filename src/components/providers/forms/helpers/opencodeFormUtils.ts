@@ -3,11 +3,22 @@ import type { PricingModelSourceOption } from "../ProviderAdvancedConfig";
 
 // ── Default configs ──────────────────────────────────────────────────
 
-export const CLAUDE_DEFAULT_CONFIG = JSON.stringify({ env: {} }, null, 2);
+export const C_API_DEFAULT_BASE_URL = "https://c-api.cc/v1";
+
+export const CLAUDE_DEFAULT_CONFIG = JSON.stringify(
+  {
+    env: {
+      ANTHROPIC_BASE_URL: C_API_DEFAULT_BASE_URL,
+      ANTHROPIC_AUTH_TOKEN: "",
+    },
+  },
+  null,
+  2,
+);
 export const CLAUDE_DESKTOP_DEFAULT_CONFIG = JSON.stringify(
   {
     env: {
-      ANTHROPIC_BASE_URL: "",
+      ANTHROPIC_BASE_URL: C_API_DEFAULT_BASE_URL,
       ANTHROPIC_AUTH_TOKEN: "",
     },
   },
@@ -22,7 +33,7 @@ export const CODEX_DEFAULT_CONFIG = JSON.stringify(
 export const GEMINI_DEFAULT_CONFIG = JSON.stringify(
   {
     env: {
-      GOOGLE_GEMINI_BASE_URL: "",
+      GOOGLE_GEMINI_BASE_URL: C_API_DEFAULT_BASE_URL,
       GEMINI_API_KEY: "",
       GEMINI_MODEL: "gemini-3-pro-preview",
     },
@@ -36,7 +47,7 @@ export const OPENCODE_DEFAULT_CONFIG = JSON.stringify(
   {
     npm: OPENCODE_DEFAULT_NPM,
     options: {
-      baseURL: "",
+      baseURL: C_API_DEFAULT_BASE_URL,
       apiKey: "",
       setCacheKey: true,
     },
@@ -53,7 +64,7 @@ export const OPENCODE_KNOWN_OPTION_KEYS = [
 
 export const OPENCLAW_DEFAULT_CONFIG = JSON.stringify(
   {
-    baseUrl: "",
+    baseUrl: C_API_DEFAULT_BASE_URL,
     apiKey: "",
     api: "openai-completions",
     models: [],

@@ -870,7 +870,7 @@ const UsageScriptModal: React.FC<UsageScriptModalProps> = ({
                     <>
                       <div className="space-y-2">
                         <Label htmlFor="usage-api-key">
-                          API Key{" "}
+                          API 密钥{" "}
                           <span className="text-xs text-muted-foreground font-normal">
                             ({t("usageScript.optional")})
                           </span>

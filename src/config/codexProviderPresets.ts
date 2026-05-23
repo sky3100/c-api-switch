@@ -479,16 +479,20 @@ model_auto_compact_token_limit = 9000000`,
     auth: {
       OPENAI_API_KEY: "",
     },
-    config: `model_provider = "custom"
-model = "gpt-5.4"
-model_reasoning_effort = "medium"
-disable_response_storage = true
+    config: `model_provider = "c-api"
+model = "gpt-5.5"
+model_reasoning_effort = "high"
+personality = "pragmatic"
+disable_response_storage = false
 
-[model_providers.custom]
-name = "custom"
+[model_providers.c-api]
+name = "c-api"
 wire_api = "responses"
 requires_openai_auth = true
-base_url = "https://cc-api.pipellm.ai/v1"`,
+base_url = "https://c-api.cc/v1"
+
+[windows]
+sandbox = "elevated"`,
     category: "aggregator",
     endpointCandidates: ["https://cc-api.pipellm.ai/v1"],
     icon: "pipellm",

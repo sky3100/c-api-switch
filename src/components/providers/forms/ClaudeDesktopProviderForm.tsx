@@ -41,7 +41,6 @@ import { CodexOAuthSection } from "./CodexOAuthSection";
 import { CopilotAuthSection } from "./CopilotAuthSection";
 import { EndpointField } from "./shared/EndpointField";
 import { ModelDropdown } from "./shared/ModelDropdown";
-import { ProviderPresetSelector } from "./ProviderPresetSelector";
 import { providerSchema, type ProviderFormData } from "@/lib/schemas/provider";
 import type {
   ClaudeApiFormat,
@@ -52,8 +51,6 @@ import type {
 import type { OpenClawSuggestedDefaults } from "@/config/openclawProviderPresets";
 import {
   CLAUDE_DESKTOP_ROLE_ROUTE_IDS,
-  claudeDesktopProviderPresets,
-  type ClaudeDesktopProviderPreset,
   type ClaudeDesktopRoleId,
 } from "@/config/claudeDesktopProviderPresets";
 import {
@@ -78,11 +75,6 @@ export type ClaudeDesktopProviderFormValues = ProviderFormData & {
 };
 
 type ApiKeyField = "ANTHROPIC_AUTH_TOKEN" | "ANTHROPIC_API_KEY";
-
-type PresetEntry = {
-  id: string;
-  preset: ClaudeDesktopProviderPreset;
-};
 
 export interface ClaudeDesktopProviderFormProps {
   submitLabel: string;
@@ -309,7 +301,7 @@ export function ClaudeDesktopProviderForm({
     envString(initialData?.settingsConfig, "ANTHROPIC_AUTH_TOKEN") ||
       envString(initialData?.settingsConfig, "ANTHROPIC_API_KEY"),
   );
-  const [apiKeyField, setApiKeyField] = useState<ApiKeyField>(() =>
+  const [apiKeyField] = useState<ApiKeyField>(() =>
     envString(initialData?.settingsConfig, "ANTHROPIC_API_KEY")
       ? "ANTHROPIC_API_KEY"
       : "ANTHROPIC_AUTH_TOKEN",
@@ -323,10 +315,7 @@ export function ClaudeDesktopProviderForm({
   const [codexFastMode, setCodexFastMode] = useState<boolean>(
     () => initialData?.meta?.codexFastMode ?? false,
   );
-  const [selectedPresetId, setSelectedPresetId] = useState<string | null>(
-    "custom",
-  );
-  const [activePreset, setActivePreset] = useState<{
+  const [activePreset] = useState<{
     id: string;
     category?: ProviderCategory;
     isPartner?: boolean;
@@ -385,30 +374,6 @@ export function ClaudeDesktopProviderForm({
     onSubmittingChange?.(form.formState.isSubmitting || isFetchingModels);
   }, [form.formState.isSubmitting, isFetchingModels, onSubmittingChange]);
 
-  const presetEntries = useMemo<PresetEntry[]>(
-    () =>
-      claudeDesktopProviderPresets.map((preset, index) => ({
-        id: `claude-desktop-${index}`,
-        preset,
-      })),
-    [],
-  );
-
-  const presetCategoryLabels: Record<string, string> = useMemo(
-    () => ({
-      official: t("providerForm.categoryOfficial", { defaultValue: "官方" }),
-      cn_official: t("providerForm.categoryCnOfficial", {
-        defaultValue: "国内官方",
-      }),
-      aggregator: t("providerForm.categoryAggregation", {
-        defaultValue: "聚合服务",
-      }),
-      third_party: t("providerForm.categoryThirdParty", {
-        defaultValue: "第三方",
-      }),
-    }),
-    [t],
-  );
   const activeProviderType =
     activePreset?.providerType ?? initialData?.meta?.providerType;
   const isOfficial =
@@ -418,66 +383,6 @@ export function ClaudeDesktopProviderForm({
     activePreset?.requiresOAuth === true ||
     activeProviderType === "github_copilot" ||
     activeProviderType === "codex_oauth";
-
-  const applyDesktopPreset = (preset: ClaudeDesktopProviderPreset) => {
-    form.setValue("name", preset.nameKey ? t(preset.nameKey) : preset.name);
-    form.setValue("websiteUrl", preset.websiteUrl);
-    form.setValue("notes", "");
-    form.setValue("icon", preset.icon ?? "");
-    form.setValue("iconColor", preset.iconColor ?? "");
-
-    setBaseUrl(preset.baseUrl);
-    setApiKey("");
-    setApiKeyField(preset.apiKeyField ?? "ANTHROPIC_AUTH_TOKEN");
-    setApiFormat(preset.apiFormat ?? "anthropic");
-
-    didSeedDefaultRoutes.current = true;
-    setMode(preset.mode);
-    if (preset.mode === "proxy" && preset.modelRoutes) {
-      setRoutes(
-        preset.modelRoutes.map((r) =>
-          createRouteRow({
-            route: r.routeId,
-            model: r.upstreamModel,
-            labelOverride: r.labelOverride ?? "",
-            supports1m: r.supports1m,
-          }),
-        ),
-      );
-    } else {
-      setRoutes([]);
-    }
-  };
-
-  const handlePresetChange = (value: string) => {
-    setSelectedPresetId(value);
-
-    if (value === "custom") {
-      setActivePreset(null);
-      form.reset(defaultValues);
-      setBaseUrl("");
-      setApiKey("");
-      setApiKeyField("ANTHROPIC_AUTH_TOKEN");
-      setApiFormat("anthropic");
-      didSeedDefaultRoutes.current = false;
-      setMode("direct");
-      setRoutes([]);
-      return;
-    }
-
-    const entry = presetEntries.find((item) => item.id === value);
-    if (!entry) return;
-
-    setActivePreset({
-      id: value,
-      category: entry.preset.category,
-      isPartner: entry.preset.isPartner,
-      partnerPromotionKey: entry.preset.partnerPromotionKey,
-      providerType: entry.preset.providerType,
-      requiresOAuth: entry.preset.requiresOAuth,
-    });
-    applyDesktopPreset(entry.preset);
-  };
 
   const updateRoute = (index: number, patch: Partial<RouteRowValues>) => {
     setRoutes((current) =>
@@ -598,7 +503,7 @@ export function ClaudeDesktopProviderForm({
     if (!usesManagedOAuth && !apiKey.trim()) {
       toast.error(
         t("providerForm.fetchModelsNeedApiKey", {
-          defaultValue: "请先填写 API Key",
+          defaultValue: "请先填写 API 密钥",
         }),
       );
       return;
@@ -757,23 +662,18 @@ export function ClaudeDesktopProviderForm({
         onSubmit={form.handleSubmit(handleSubmit)}
         className="space-y-6"
       >
-        {!initialData && (
-          <ProviderPresetSelector
-            selectedPresetId={selectedPresetId}
-            presetEntries={presetEntries}
-            presetCategoryLabels={presetCategoryLabels}
-            onPresetChange={handlePresetChange}
-            category={activePreset?.category}
-          />
-        )}
-
-        <BasicFormFields form={form} />
+        <BasicFormFields
+          form={form}
+          hideIcon={!initialData}
+          hideNotes={!initialData}
+          hideWebsiteUrl={!initialData}
+        />
 
         {isOfficial && (
           <div className="rounded-lg border border-border-default bg-muted/20 p-3 text-sm text-muted-foreground">
             {t("claudeDesktop.officialNotice", {
               defaultValue:
-                "Claude Desktop 官方供应商使用应用内置的 1P 登录，无需配置 API Key 和接口地址。",
+                "Claude Desktop 官方供应商使用应用内置的 1P 登录，无需配置 API 密钥和接口地址。",
             })}
           </div>
         )}
@@ -798,7 +698,7 @@ export function ClaudeDesktopProviderForm({
               </div>
             ) : (
               <div className="space-y-1">
-                <Label>{"API Key"}</Label>
+                <Label>{"API 密钥"}</Label>
                 <Input
                   value={apiKey}
                   onChange={(event) => setApiKey(event.target.value)}

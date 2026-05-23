@@ -3,6 +3,7 @@ import type { OpenCodeModel, OpenCodeProviderConfig } from "@/types";
 import {
   OPENCODE_DEFAULT_NPM,
   OPENCODE_DEFAULT_CONFIG,
+  C_API_DEFAULT_BASE_URL,
   isKnownOpencodeOptionKey,
   parseOpencodeConfig,
   toOpencodeExtraOptions,
@@ -66,7 +67,7 @@ export function useOpencodeFormState({
   const [opencodeBaseUrl, setOpencodeBaseUrl] = useState<string>(() => {
     if (appId !== "opencode") return "";
     const value = initialOpencodeOptions.baseURL;
-    return typeof value === "string" ? value : "";
+    return typeof value === "string" && value ? value : C_API_DEFAULT_BASE_URL;
   });
 
   const [opencodeModels, setOpencodeModels] = useState<

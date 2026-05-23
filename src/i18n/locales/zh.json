@@ -49,9 +49,9 @@
     "confirm": "我知道了"
   },
   "apiKeyInput": {
-    "placeholder": "请输入API Key",
-    "show": "显示API Key",
-    "hide": "隐藏API Key"
+    "placeholder": "请输入API 密钥",
+    "show": "显示API 密钥",
+    "hide": "隐藏API 密钥"
   },
   "jsonEditor": {
     "mustBeObject": "配置必须是JSON对象，不能是数组或其他类型",
@@ -87,7 +87,7 @@
     "viewOnGithub": "在 GitHub 上查看",
     "toggleDarkMode": "切换到暗色模式",
     "toggleLightMode": "切换到亮色模式",
-    "addProvider": "添加供应商",
+    "addProvider": "添加API 密钥",
     "switchToChinese": "切换到中文",
     "switchToEnglish": "切换到英文",
     "enterEditMode": "进入编辑模式",
@@ -100,9 +100,14 @@
   "provider": {
     "tabProvider": "供应商",
     "tabUniversal": "统一供应商",
-    "noProviders": "还没有添加任何供应商",
-    "noProvidersDescription": "如果你已有配置，请点击\"导入当前配置\"，所有数据将安全保存在 default 供应商中",
-    "noProvidersDescriptionSnippet": "除 Key 和请求地址外的数据（如插件配置）会被保存到通用配置片段，用于在不同供应商之间共享",
+    "noProviders": "还没有添加 API 密钥",
+    "noProvidersDescription": "如果你已经在本机配置过，可以点击“导入当前配置”。\n第一次使用请点击“添加API 密钥”。",
+    "noProvidersDescriptionSnippet": "",
+    "addKeySteps": {
+      "label": "填写密钥标签",
+      "key": "粘贴API密钥",
+      "add": "点击底部添加"
+    },
     "importCurrent": "导入当前配置",
     "importFromClaude": "将 Claude Code 中已有的供应商导入",
     "importCurrentDescription": "将当前正在使用的配置导入为默认供应商",
@@ -113,7 +118,7 @@
     "editProvider": "编辑供应商",
     "editProviderHint": "更新配置后将立即应用到当前供应商。",
     "deleteProvider": "删除供应商",
-    "addNewProvider": "添加新供应商",
+    "addNewProvider": "添加API 密钥",
     "addClaudeProvider": "添加 Claude Code 供应商",
     "addCodexProvider": "添加 Codex 供应商",
     "addGeminiProvider": "添加 Gemini 供应商",
@@ -147,8 +152,8 @@
     "openTerminal": "打开终端",
     "terminalOpened": "终端已打开",
     "terminalOpenFailed": "打开终端失败",
-    "name": "供应商名称",
-    "namePlaceholder": "例如：Claude 官方",
+    "name": "密钥标签",
+    "namePlaceholder": "随意填，比如：88号",
     "websiteUrl": "官网链接",
     "notes": "备注",
     "notesPlaceholder": "例如：公司专用账号",
@@ -158,7 +163,7 @@
     "configJsonHint": "请填写完整的 Claude Code 配置",
     "editCommonConfigTitle": "编辑通用配置片段",
     "editCommonConfigHint": "通用配置片段将合并到所有启用它的供应商配置中",
-    "addProvider": "添加供应商",
+    "addProvider": "添加API 密钥",
     "sortUpdated": "排序已更新",
     "usageSaved": "用量查询配置已保存",
     "usageSaveFailed": "用量查询配置保存失败",
@@ -168,8 +173,8 @@
       "gemini": {
         "model": "模型",
         "oauthTitle": "OAuth 认证模式",
-        "oauthHint": "Google 官方使用 OAuth 个人认证，无需填写 API Key。首次使用时会自动打开浏览器进行登录。",
-        "apiKeyPlaceholder": "请输入 Gemini API Key"
+        "oauthHint": "Google 官方使用 OAuth 个人认证，无需填写 API 密钥。首次使用时会自动打开浏览器进行登录。",
+        "apiKeyPlaceholder": "请输入 Gemini API 密钥"
       }
     }
   },
@@ -182,7 +187,7 @@
     "noRoutingSupport": "不支持路由"
   },
   "claudeDesktop": {
-    "officialNotice": "Claude Desktop 官方供应商使用应用内置的 1P 登录，无需配置 API Key 和接口地址。",
+    "officialNotice": "Claude Desktop 官方供应商使用应用内置的 1P 登录，无需配置 API 密钥 和接口地址。",
     "mode": "模型处理方式",
     "modeDirect": "直连",
     "modeProxy": "需要路由",
@@ -285,7 +290,7 @@
     },
     "streamCheck": {
       "title": "模型健康检测",
-      "message": "健康检测通过直接发送 API 请求来测试供应商连通性，以下情况可能导致检测失败：\n\n• 官方供应商（使用 OAuth 登录，无独立 API Key）\n• 部分中转服务（会校验请求是否来自 Claude Code CLI）\n• AWS Bedrock（使用 IAM 签名认证）\n\n检测失败不代表供应商不可用，仅表示无法通过独立请求验证。请以应用内的实际情况为准。",
+      "message": "健康检测通过直接发送 API 请求来测试供应商连通性，以下情况可能导致检测失败：\n\n• 官方供应商（使用 OAuth 登录，无独立 API 密钥）\n• 部分中转服务（会校验请求是否来自 Claude Code CLI）\n• AWS Bedrock（使用 IAM 签名认证）\n\n检测失败不代表供应商不可用，仅表示无法通过独立请求验证。请以应用内的实际情况为准。",
       "confirm": "我已了解，继续检测"
     },
     "autoSync": {
@@ -824,17 +829,18 @@
     "codexApiEndpointPlaceholder": "https://your-api-endpoint.com/v1",
     "manageAndTest": "管理与测速",
     "configContent": "配置内容",
-    "officialNoApiKey": "官方登录无需填写 API Key，直接保存即可",
-    "codexOfficialNoApiKey": "官方无需填写 API Key，直接保存即可",
-    "codexApiKeyAutoFill": "只需要填这里，下方 auth.json 会自动填充",
-    "apiKeyAutoFill": "只需要填这里，下方配置会自动填充",
-    "cnOfficialApiKeyHint": "💡 只需填写 API Key，请求地址已预设",
-    "aggregatorApiKeyHint": "💡 只需填写 API Key，请求地址已预设",
-    "thirdPartyApiKeyHint": "💡 只需填写 API Key，请求地址已预设",
+    "apiKeyLabel": "API 密钥",
+    "officialNoApiKey": "官方登录无需填写 API 密钥，直接保存即可",
+    "codexOfficialNoApiKey": "官方无需填写 API 密钥，直接保存即可",
+    "codexApiKeyAutoFill": "复制网站后台的 API 密钥，粘贴到这里。",
+    "apiKeyAutoFill": "复制网站后台的 API 密钥，粘贴到这里。",
+    "cnOfficialApiKeyHint": "💡 只需填写 API 密钥，请求地址已预设",
+    "aggregatorApiKeyHint": "💡 只需填写 API 密钥，请求地址已预设",
+    "thirdPartyApiKeyHint": "💡 只需填写 API 密钥，请求地址已预设",
     "customApiKeyHint": "💡 自定义配置需手动填写所有必要字段",
     "omoHint": "💡 OMO 配置管理 Agent 模型分配，兼容 oh-my-openagent.jsonc / oh-my-opencode.jsonc",
-    "officialHint": "💡 官方供应商使用浏览器登录，无需配置 API Key",
-    "getApiKey": "获取 API Key",
+    "officialHint": "💡 官方供应商使用浏览器登录，无需配置 API 密钥",
+    "getApiKey": "获取 API 密钥",
     "partnerPromotion": {
       "packycode": "PackyCode 是 CC Switch 的官方合作伙伴，使用此链接注册并在充值时填写 \"cc-switch\" 优惠码，可以享受9折优惠",
       "patewayai": "PatewayAI 为 CC Switch 的用户提供了特别福利，通过此链接注册可以获得3美元额度。",
@@ -884,7 +890,7 @@
     "fillParameter": "请填写 {{label}}",
     "fillTemplateValue": "请填写 {{label}}",
     "endpointRequired": "非官方供应商请填写 API 端点",
-    "apiKeyRequired": "非官方供应商请填写 API Key",
+    "apiKeyRequired": "非官方供应商请填写 API 密钥",
     "softValidation": {
       "title": "配置存在以下问题",
       "hint": "仍要保存吗？保存后切换此供应商时可能失败，可以之后再补全。",
@@ -950,10 +956,10 @@
     "fetchModelsSuccess": "获取到 {{count}} 个模型",
     "fetchModelsFailed": "获取模型列表失败",
     "fetchModelsEmpty": "未找到可用模型",
-    "fetchModelsNeedApiKey": "请先填写 API Key",
+    "fetchModelsNeedApiKey": "请先填写 API 密钥",
     "fetchModelsNeedEndpoint": "请先填写 API 端点",
-    "fetchModelsNeedConfig": "请先填写 API 端点和 API Key",
-    "fetchModelsAuthFailed": "API Key 无效或无权限",
+    "fetchModelsNeedConfig": "请先填写 API 端点和 API 密钥",
+    "fetchModelsAuthFailed": "API 密钥 无效或无权限",
     "fetchModelsNotSupported": "该供应商不支持获取模型列表",
     "fetchModelsEndpointNotFound": "未找到可用的模型列表端点，请检查 Base URL 或确认供应商是否开放该接口",
     "fetchModelsTimeout": "请求超时，请检查网络连接"
@@ -1069,6 +1075,8 @@
     "authJsonHint": "Codex auth.json 配置内容",
     "configToml": "config.toml (TOML)",
     "configTomlHint": "Codex config.toml 配置内容",
+    "defaultConfig": "默认配置",
+    "resetDefaultConfig": "恢复默认配置",
     "writeCommonConfig": "写入通用配置",
     "editCommonConfig": "编辑通用配置",
     "editCommonConfigTitle": "编辑 Codex 通用配置片段",
@@ -1314,14 +1322,14 @@
     "templateTokenPlan": "Token Plan",
     "templateBalance": "官方",
     "copilotAutoAuth": "自动使用 OAuth 认证，无需手动配置凭证",
-    "tokenPlanHint": "自动使用供应商的 API Key 和 Base URL 查询 Token Plan 额度",
-    "balanceHint": "自动使用供应商的 API Key 查询账户余额",
+    "tokenPlanHint": "自动使用供应商的 API 密钥 和 Base URL 查询 Token Plan 额度",
+    "balanceHint": "自动使用供应商的 API 密钥 查询账户余额",
     "resetDate": "重置日期",
     "premiumRequests": "Premium 请求",
     "credentialsConfig": "凭证配置",
     "credentialsHint": "留空则自动使用供应商配置",
     "optional": "可选",
-    "apiKeyPlaceholder": "留空则使用供应商的 API Key",
+    "apiKeyPlaceholder": "留空则使用供应商的 API 密钥",
     "baseUrlPlaceholder": "留空则使用供应商的请求地址",
     "baseUrl": "请求地址",
     "accessToken": "访问令牌（在个人安全设置里获取）",
@@ -1385,8 +1393,8 @@
     "title": "选择配置类型",
     "custom": "自定义",
     "customDescription": "手动配置供应商，需要填写完整的配置信息",
-    "officialDescription": "官方登录，不需要填写 API Key",
-    "presetDescription": "使用预设配置，只需填写 API Key"
+    "officialDescription": "官方登录，不需要填写 API 密钥",
+    "presetDescription": "使用预设配置，只需填写 API 密钥"
   },
   "mcp": {
     "title": "MCP 管理",
@@ -1664,7 +1672,7 @@
     "userAgentHint": "部分供应商需要浏览器 User-Agent 才能正常访问。",
     "env": {
       "title": "环境变量",
-      "description": "管理 openclaw.json 中的环境变量配置（API Key、自定义变量等）",
+      "description": "管理 openclaw.json 中的环境变量配置（API 密钥、自定义变量等）",
       "editorHint": "以 JSON 形式编辑整个 env 节点。支持 env.vars、env.shellEnv 等嵌套对象。",
       "objectRequired": "OpenClaw 的 env 必须是 JSON 对象。",
       "invalidJson": "OpenClaw 的 env 必须是合法 JSON。",
@@ -2063,7 +2071,7 @@
     "usageScript": "用量查询",
     "usageScriptEnabled": "已启用",
     "usageScriptDisabled": "未启用",
-    "usageApiKey": "用量 API Key",
+    "usageApiKey": "用量 API 密钥",
     "usageBaseUrl": "用量查询地址",
     "usageAutoInterval": "自动查询",
     "usageAutoIntervalValue": "每 {{minutes}} 分钟"
@@ -2324,7 +2332,7 @@
     "quotaExceededHint": "百度千帆返回了 Coding Plan 超额错误。请等待 5 小时/每周/每月额度刷新，或在千帆控制台切换套餐。",
     "httpHint": {
       "400": "供应商拒绝了请求格式。健康检查的探测格式可能与实际使用不同。",
-      "401": "API Key 可能无效，或供应商使用 OAuth 等认证方式。检查失败不代表实际不可用。",
+      "401": "API 密钥 可能无效，或供应商使用 OAuth 等认证方式。检查失败不代表实际不可用。",
       "402": "账户配额或计费问题。",
       "403": "供应商拒绝了此请求。部分供应商会校验客户端身份，检查失败但实际使用可能正常。",
       "404": "接口地址不存在，请检查 Base URL 和 API 路径。",
@@ -2389,7 +2397,7 @@
     "name": "名称",
     "namePlaceholder": "例如：我的 NewAPI",
     "baseUrl": "API 地址",
-    "apiKey": "API Key",
+    "apiKey": "API 密钥",
     "websiteUrl": "官网地址",
     "websiteUrlPlaceholder": "https://example.com（可选，用于在列表中显示）",
     "notes": "备注",
@@ -2631,3 +2639,4 @@
     "refresh": "刷新"
   }
 }
+

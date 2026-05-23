@@ -438,9 +438,14 @@ pub fn update_codex_toml_field(toml_str: &str, field: &str, value: &str) -> Resu
                 .map(str::to_string);
 
             if let Some(provider_key) = model_provider {
-                // Ensure [model_providers] table exists
+                // Ensure model_providers exists as an implicit parent table so
+                // serialization keeps the compact [model_providers.<id>] form.
                 if doc.get("model_providers").is_none() {
-                    doc["model_providers"] = toml_edit::table();
+                    let mut parent_table = toml_edit::table();
+                    if let Some(table) = parent_table.as_table_mut() {
+                        table.set_implicit(true);
+                    }
+                    doc["model_providers"] = parent_table;
                 }
 
                 if let Some(model_providers) = doc["model_providers"].as_table_mut() {
@@ -846,6 +851,24 @@ model = "gpt-4"
             .and_then(|v| v.as_str())
             .expect("should create section and set base_url");
         assert_eq!(base_url, "https://custom.api/v1");
+    }
+
+    #[test]
+    fn base_url_creates_compact_provider_section_without_empty_parent_header() {
+        let input = r#"model_provider = "c-api"
+model = "gpt-5.5"
+"#;
+
+        let result = update_codex_toml_field(input, "base_url", "https://c-api.cc/v1").unwrap();
+
+        assert!(
+            !result.contains("\n[model_providers]\n"),
+            "should not emit an empty [model_providers] parent table:\n{result}"
+        );
+        assert!(
+            result.contains("[model_providers.c-api]"),
+            "should emit compact provider table:\n{result}"
+        );
     }
 
     #[test]

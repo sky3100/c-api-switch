@@ -1,6 +1,7 @@
 import { useState, useCallback, useMemo } from "react";
 import type { AppId } from "@/lib/api";
 import { useProvidersQuery } from "@/lib/query/queries";
+import { C_API_DEFAULT_BASE_URL } from "../helpers/opencodeFormUtils";
 import {
   HERMES_DEFAULT_API_MODE,
   type HermesApiMode,
@@ -20,7 +21,7 @@ interface UseHermesFormStateParams {
 
 const HERMES_DEFAULT_CONFIG_OBJ = {
   name: "",
-  base_url: "",
+  base_url: C_API_DEFAULT_BASE_URL,
   api_key: "",
 } as const;
 
@@ -93,7 +94,7 @@ export function useHermesFormState({
 
   const [hermesBaseUrl, setHermesBaseUrl] = useState<string>(() => {
     if (appId !== "hermes") return "";
-    return parseHermesField(initialData, "base_url", "");
+    return parseHermesField(initialData, "base_url", C_API_DEFAULT_BASE_URL);
   });
 
   const [hermesApiKey, setHermesApiKey] = useState<string>(() => {

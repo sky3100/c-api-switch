@@ -58,6 +58,7 @@ interface CodexFormFieldsProps {
 
   // Speed Test Endpoints
   speedTestEndpoints: EndpointCandidate[];
+  simplified?: boolean;
 }
 
 export function CodexFormFields({
@@ -85,6 +86,7 @@ export function CodexFormFields({
   modelName = "",
   onModelNameChange,
   speedTestEndpoints,
+  simplified = false,
 }: CodexFormFieldsProps) {
   const { t } = useTranslation();
 
@@ -123,7 +125,7 @@ export function CodexFormFields({
       {/* Codex API Key 输入框 */}
       <ApiKeySection
         id="codexApiKey"
-        label="API Key"
+        label={t("providerForm.apiKeyLabel", { defaultValue: "API 密钥" })}
         value={codexApiKey}
         onChange={onApiKeyChange}
         category={category}
@@ -133,16 +135,16 @@ export function CodexFormFields({
         partnerPromotionKey={partnerPromotionKey}
         placeholder={{
           official: t("providerForm.codexOfficialNoApiKey", {
-            defaultValue: "官方供应商无需 API Key",
+            defaultValue: "官方供应商无需 API 密钥",
           }),
           thirdParty: t("providerForm.codexApiKeyAutoFill", {
-            defaultValue: "输入 API Key，将自动填充到配置",
+            defaultValue: "输入 API 密钥，将自动填充到配置",
           }),
         }}
       />
 
       {/* Codex Base URL 输入框 */}
-      {shouldShowSpeedTest && (
+      {!simplified && shouldShowSpeedTest && (
         <EndpointField
           id="codexBaseUrl"
           label={t("codexConfig.apiUrlLabel")}
@@ -158,7 +160,7 @@ export function CodexFormFields({
       )}
 
       {/* Codex API 格式选择 */}
-      {shouldShowSpeedTest && (
+      {!simplified && shouldShowSpeedTest && (
         <div className="space-y-2">
           <FormLabel htmlFor="codexApiFormat">
             {t("providerForm.apiFormat", { defaultValue: "API 格式" })}
@@ -195,7 +197,7 @@ export function CodexFormFields({
       )}
 
       {/* Codex Model Name 输入框 */}
-      {shouldShowModelField && onModelNameChange && (
+      {!simplified && shouldShowModelField && onModelNameChange && (
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <label

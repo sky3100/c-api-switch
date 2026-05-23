@@ -1,10 +1,10 @@
 [package]
 name = "cc-switch"
 version = "3.15.0"
-description = "All-in-One Assistant for Claude Code, Codex & Gemini CLI"
+description = "Beginner-friendly configuration manager for AI coding tools"
 authors = ["Jason Young"]
 license = "MIT"
-repository = "https://github.com/farion1231/cc-switch"
+repository = "https://github.com/sky3100/c-api-switch"
 edition = "2021"
 rust-version = "1.85.0"
 

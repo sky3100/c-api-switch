@@ -19,9 +19,8 @@ interface AppSwitcherProps {
 }
 
 const ALL_APPS: AppId[] = [
-  "claude",
-  "claude-desktop",
   "codex",
+  "claude",
   "gemini",
   "opencode",
   "openclaw",

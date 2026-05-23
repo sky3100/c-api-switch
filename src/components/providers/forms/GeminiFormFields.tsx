@@ -46,6 +46,7 @@ interface GeminiFormFieldsProps {
 
   // Speed Test Endpoints
   speedTestEndpoints: EndpointCandidate[];
+  simplified?: boolean;
 }
 
 export function GeminiFormFields({
@@ -70,6 +71,7 @@ export function GeminiFormFields({
   model,
   onModelChange,
   speedTestEndpoints,
+  simplified = false,
 }: GeminiFormFieldsProps) {
   const { t } = useTranslation();
 
@@ -123,7 +125,7 @@ export function GeminiFormFields({
               <p className="text-sm text-blue-700 dark:text-blue-300">
                 {t("provider.form.gemini.oauthHint", {
                   defaultValue:
-                    "Google 官方使用 OAuth 个人认证，无需填写 API Key。首次使用时会自动打开浏览器进行登录。",
+                    "Google 官方使用 OAuth 个人认证，无需填写 API 密钥。首次使用时会自动打开浏览器进行登录。",
                 })}
               </p>
             </div>
@@ -154,12 +156,15 @@ export function GeminiFormFields({
           placeholder={t("providerForm.apiEndpointPlaceholder", {
             defaultValue: "https://your-api-endpoint.com/",
           })}
-          onManageClick={() => onEndpointModalToggle(true)}
+          showManageButton={!simplified}
+          onManageClick={
+            simplified ? undefined : () => onEndpointModalToggle(true)
+          }
         />
       )}
 
       {/* Model 输入框 */}
-      {shouldShowModelField && (
+      {!simplified && shouldShowModelField && (
         <div className="space-y-2">
           <div className="flex items-center justify-between">
             <FormLabel htmlFor="gemini-model">
@@ -193,7 +198,7 @@ export function GeminiFormFields({
       )}
 
       {/* 端点测速弹窗 */}
-      {shouldShowSpeedTest && isEndpointModalOpen && (
+      {!simplified && shouldShowSpeedTest && isEndpointModalOpen && (
         <EndpointSpeedTest
           appId="gemini"
           providerId={providerId}

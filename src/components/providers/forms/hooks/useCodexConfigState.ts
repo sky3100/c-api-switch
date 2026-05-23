@@ -5,6 +5,7 @@ import {
   extractCodexModelName,
   setCodexModelName as setCodexModelNameInConfig,
 } from "@/utils/providerConfigUtils";
+import { normalizeCapiCodexConfig } from "@/config/codexTemplates";
 import { normalizeTomlText } from "@/utils/textNormalization";
 
 interface UseCodexConfigStateProps {
@@ -41,7 +42,7 @@ export function useCodexConfigState({ initialData }: UseCodexConfigStateProps) {
       // 设置 config.toml
       const configStr =
         typeof (config as any).config === "string"
-          ? (config as any).config
+          ? normalizeCapiCodexConfig((config as any).config)
           : "";
       setCodexConfigState(configStr);
 
@@ -189,7 +190,7 @@ export function useCodexConfigState({ initialData }: UseCodexConfigStateProps) {
   const handleCodexConfigChange = useCallback(
     (value: string) => {
       // 归一化中文/全角/弯引号，避免 TOML 解析报错
-      const normalized = normalizeTomlText(value);
+      const normalized = normalizeCapiCodexConfig(normalizeTomlText(value));
       setCodexConfig(normalized);
 
       if (!isUpdatingCodexBaseUrlRef.current) {
@@ -214,14 +215,15 @@ export function useCodexConfigState({ initialData }: UseCodexConfigStateProps) {
     (auth: Record<string, unknown>, config: string) => {
       const authString = JSON.stringify(auth, null, 2);
       setCodexAuth(authString);
-      setCodexConfig(config);
+      const normalizedConfig = normalizeCapiCodexConfig(config);
+      setCodexConfig(normalizedConfig);
 
-      const baseUrl = extractCodexBaseUrl(config);
+      const baseUrl = extractCodexBaseUrl(normalizedConfig);
       if (baseUrl) {
         setCodexBaseUrl(baseUrl);
       }
 
-      const modelName = extractCodexModelName(config);
+      const modelName = extractCodexModelName(normalizedConfig);
       if (modelName) {
         setCodexModelName(modelName);
       } else {

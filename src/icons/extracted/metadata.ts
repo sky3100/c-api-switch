@@ -72,6 +72,13 @@ export const iconMetadata: Record<string, IconMetadata> = {
     keywords: ["byteplus", "volcengine", "ark", "modelark"],
     defaultColor: "#3370FF",
   },
+  "c-api": {
+    name: "c-api",
+    displayName: "C-API.CC",
+    category: "ai-provider",
+    keywords: ["c-api", "capi", "c-api.cc", "api"],
+    defaultColor: "currentColor",
+  },
   chatglm: {
     name: "chatglm",
     displayName: "chatglm",

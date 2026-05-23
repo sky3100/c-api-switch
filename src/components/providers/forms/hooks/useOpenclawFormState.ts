@@ -2,7 +2,10 @@ import { useState, useCallback, useMemo } from "react";
 import type { OpenClawModel, OpenClawProviderConfig } from "@/types";
 import type { AppId } from "@/lib/api";
 import { useProvidersQuery } from "@/lib/query/queries";
-import { OPENCLAW_DEFAULT_CONFIG } from "../helpers/opencodeFormUtils";
+import {
+  C_API_DEFAULT_BASE_URL,
+  OPENCLAW_DEFAULT_CONFIG,
+} from "../helpers/opencodeFormUtils";
 
 interface UseOpenclawFormStateParams {
   initialData?: {
@@ -74,7 +77,7 @@ export function useOpenclawFormState({
 
   const [openclawBaseUrl, setOpenclawBaseUrl] = useState<string>(() => {
     if (appId !== "openclaw") return "";
-    return parseOpenclawField(initialData, "baseUrl", "");
+    return parseOpenclawField(initialData, "baseUrl", C_API_DEFAULT_BASE_URL);
   });
 
   const [openclawApiKey, setOpenclawApiKey] = useState<string>(() => {
