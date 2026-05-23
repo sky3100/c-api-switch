@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/logo.png" alt="C-API.CC Logo" width="72" />
+<img src="src/icons/extracted/c-api.svg" alt="C-API.CC Logo" width="72" />
 
 # C-API Switch
 
