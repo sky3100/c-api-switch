@@ -51,6 +51,14 @@ Main capabilities:
 
 This beginner edition keeps those core capabilities, while making the first setup screen much lighter for users who only need to paste an API key and start using the tool.
 
+## Why C-API Switch Exists
+
+AI coding tools such as Claude Code, Gemini CLI, OpenCode, and OpenClaw are powerful, but switching their API keys, models, and provider settings often means editing different `.env`, JSON, TOML, or hidden config files by hand.
+
+C-API Switch was built to make that workflow simpler: paste an API key, use sensible defaults, and switch configurations from a desktop UI. Advanced settings are still available, but they do not block the first setup flow.
+
+It is also designed to be lightweight and portable. For company PCs or restricted environments, the portable Windows build can be used by unpacking a zip file, without a traditional installer.
+
 ## Downloads
 
 For Windows releases, provide one or both of the following artifacts:

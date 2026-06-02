@@ -489,7 +489,7 @@ disable_response_storage = false
 name = "c-api"
 wire_api = "responses"
 requires_openai_auth = true
-base_url = "https://c-api.cc/v1"
+base_url = "https://c-api.cc"
 
 [windows]
 sandbox = "elevated"`,

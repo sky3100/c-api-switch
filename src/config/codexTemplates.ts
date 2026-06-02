@@ -18,7 +18,7 @@ disable_response_storage = false
 name = "c-api"
 wire_api = "responses"
 requires_openai_auth = true
-base_url = "https://c-api.cc/v1"
+base_url = "https://c-api.cc"
 
 [windows]
 sandbox = "elevated"`;
@@ -52,7 +52,7 @@ export function normalizeCapiCodexConfig(config: string): string {
     )
     .replace(/\[model_providers\.[^\]]+\]/, "[model_providers.c-api]")
     .replace(/name\s*=\s*"[^"]*"/, 'name = "c-api"')
-    .replace(/base_url\s*=\s*"[^"]*"/, 'base_url = "https://c-api.cc/v1"')
+    .replace(/base_url\s*=\s*"[^"]*"/, 'base_url = "https://c-api.cc"')
     .replace(/\n\[features\]\n(?:[^\n]*(?:\n|$))*/g, "");
 
   if (!/personality\s*=/.test(normalized)) {

@@ -3,7 +3,7 @@ import type { PricingModelSourceOption } from "../ProviderAdvancedConfig";
 
 // ── Default configs ──────────────────────────────────────────────────
 
-export const C_API_DEFAULT_BASE_URL = "https://c-api.cc/v1";
+export const C_API_DEFAULT_BASE_URL = "https://c-api.cc";
 
 export const CLAUDE_DEFAULT_CONFIG = JSON.stringify(
   {
